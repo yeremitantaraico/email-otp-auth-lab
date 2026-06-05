@@ -1,0 +1,20 @@
+[
+  {
+    "fullName": "Yeremi Tantaraico",
+    "username": "yeremi",
+    "password": "Passw0rdsdk",
+    "role": "admin"
+  },
+  {
+    "fullName": "Administrador",
+    "username": "admin",
+    "password": "Cybercode2026!",
+    "role": "admin"
+  },
+  {
+    "fullName": "Operador Demo",
+    "username": "operador",
+    "password": "demo123",
+    "role": "user"
+  }
+]
