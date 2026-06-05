@@ -1,6 +1,7 @@
 export type StoredUser = {
   fullName: string;
   username: string;
+  email: string;
   password: string;
   role: string;
 };
@@ -8,5 +9,6 @@ export type StoredUser = {
 export type PublicUser = {
   fullName: string;
   username: string;
+  email: string;
   role: string;
 };

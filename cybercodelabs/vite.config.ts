@@ -1,21 +1,18 @@
-import { defineConfig, loadEnv } from 'vite'
+import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// https://vite.dev/config/
-export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), '')
-  const apiPrefix = env.VITE_API_PREFIX ?? '/api-mailer'
-  const backendUrl = env.VITE_BACKEND_URL ?? 'http://localhost:5000'
+const API_PREFIX = '/api-mailer'
+const BACKEND_URL = 'http://localhost:5004'
 
-  return {
-    plugins: [react()],
-    server: {
-      proxy: {
-        [apiPrefix]: {
-          target: backendUrl,
-          changeOrigin: true,
-        },
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [react()],
+  server: {
+    proxy: {
+      [API_PREFIX]: {
+        target: BACKEND_URL,
+        changeOrigin: true,
       },
     },
-  }
+  },
 })

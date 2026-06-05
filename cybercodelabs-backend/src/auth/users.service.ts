@@ -50,19 +50,24 @@ export class UsersService implements OnModuleInit {
   private normalizeUser(user: StoredUser): StoredUser {
     const fullName = user.fullName?.trim();
     const username = user.username?.trim();
+    const email = user.email?.trim().toLowerCase();
     const password = user.password;
     const role = user.role?.trim();
 
-    if (!fullName || !username || !password || !role) {
-      throw new Error('Each user must include fullName, username, password and role');
+    if (!fullName || !username || !email || !password || !role) {
+      throw new Error(
+        'Each user must include fullName, username, email, password and role',
+      );
     }
 
-    return { fullName, username, password, role };
+    return { fullName, username, email, password, role };
   }
 
-  findByCredentials(username: string, password: string): PublicUser | null {
+  findByEmailAndPassword(email: string, password: string): PublicUser | null {
+    const normalizedEmail = email.trim().toLowerCase();
     const user = this.users.find(
-      (entry) => entry.username === username && entry.password === password,
+      (entry) =>
+        entry.email === normalizedEmail && entry.password === password,
     );
 
     if (!user) {
@@ -77,10 +82,17 @@ export class UsersService implements OnModuleInit {
     return user ? this.toPublicUser(user) : null;
   }
 
+  findByEmail(email: string): PublicUser | null {
+    const normalizedEmail = email.trim().toLowerCase();
+    const user = this.users.find((entry) => entry.email === normalizedEmail);
+    return user ? this.toPublicUser(user) : null;
+  }
+
   private toPublicUser(user: StoredUser): PublicUser {
     return {
       fullName: user.fullName,
       username: user.username,
+      email: user.email,
       role: user.role,
     };
   }

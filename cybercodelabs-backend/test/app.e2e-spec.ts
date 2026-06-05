@@ -1,5 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { INestApplication } from '@nestjs/common';
+import { INestApplication, RequestMethod } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import request from 'supertest';
 import { App } from 'supertest/types';
 import { AppModule } from './../src/app.module';
@@ -13,6 +14,13 @@ describe('AppController (e2e)', () => {
     }).compile();
 
     app = moduleFixture.createNestApplication();
+    const config = app.get(ConfigService);
+    const apiPrefix = config.get<string>('API_NAME', 'api');
+
+    app.setGlobalPrefix(apiPrefix, {
+      exclude: [{ path: '', method: RequestMethod.GET }],
+    });
+
     await app.init();
   });
 
@@ -20,7 +28,14 @@ describe('AppController (e2e)', () => {
     return request(app.getHttpServer())
       .get('/')
       .expect(200)
-      .expect('Hello World!');
+      .expect((response) => {
+        expect(response.body).toMatchObject({
+          status: 'ok',
+          name: expect.any(String),
+          version: expect.any(String),
+          environment: expect.any(String),
+        });
+      });
   });
 
   afterEach(async () => {

@@ -2,19 +2,22 @@
   {
     "fullName": "Yeremi Tantaraico",
     "username": "yeremi",
-    "password": "Passw0rdsdk",
+    "email": "yeremitantaraico@gmail.com",
+    "password": "Cybercode2026!",
     "role": "admin"
   },
   {
     "fullName": "Administrador",
     "username": "admin",
+    "email": "admin@example.com",
     "password": "Cybercode2026!",
     "role": "admin"
   },
   {
     "fullName": "Operador Demo",
     "username": "operador",
-    "password": "demo123",
+    "email": "operador@example.com",
+    "password": "Cybercode2026!",
     "role": "user"
   }
 ]

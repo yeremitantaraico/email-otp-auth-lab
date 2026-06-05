@@ -7,7 +7,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import { login as apiLogin, verifyToken, type User } from '../lib/api'
+import { verifyOtp, verifyToken, type User } from '../lib/api'
 
 const TOKEN_KEY = 'cybercodelabs_token'
 const USER_KEY = 'cybercodelabs_user'
@@ -16,7 +16,7 @@ type AuthContextValue = {
   user: User | null
   isAuthenticated: boolean
   isLoading: boolean
-  login: (username: string, password: string) => Promise<void>
+  completeLogin: (email: string, otp: string) => Promise<void>
   logout: () => void
 }
 
@@ -72,8 +72,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
-  const login = useCallback(async (username: string, password: string) => {
-    const result = await apiLogin(username, password)
+  const completeLogin = useCallback(async (email: string, otp: string) => {
+    const result = await verifyOtp(email, otp)
     sessionStorage.setItem(TOKEN_KEY, result.accessToken)
     sessionStorage.setItem(USER_KEY, JSON.stringify(result.user))
     setUser(result.user)
@@ -90,10 +90,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       user,
       isAuthenticated: Boolean(user),
       isLoading,
-      login,
+      completeLogin,
       logout,
     }),
-    [user, isLoading, login, logout],
+    [user, isLoading, completeLogin, logout],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

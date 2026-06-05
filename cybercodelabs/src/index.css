@@ -190,6 +190,16 @@ a {
   text-align: left;
 }
 
+.form-info {
+  margin: 0;
+  padding: 0.75rem 0.875rem;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.875rem;
+  text-align: left;
+}
+
 .home-header {
   display: flex;
   align-items: flex-start;

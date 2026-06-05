@@ -8,20 +8,33 @@ import {
 } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { LoginDto } from './dto/login.dto';
+import { VerifyOtpDto } from './dto/verify-otp.dto';
 
 @Controller('auth')
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
   @Post('login')
-  login(@Body() body: LoginDto) {
-    if (!body.username?.trim() || !body.password) {
-      throw new UnauthorizedException('Username and password are required');
+  requestOtp(@Body() body: LoginDto) {
+    if (!body.email?.trim() || !body.password) {
+      throw new UnauthorizedException('Email and password are required');
     }
 
-    return this.authService.login({
-      username: body.username.trim(),
+    return this.authService.requestOtp({
+      email: body.email.trim().toLowerCase(),
       password: body.password,
+    });
+  }
+
+  @Post('verify-otp')
+  verifyOtp(@Body() body: VerifyOtpDto) {
+    if (!body.email?.trim() || !body.otp?.trim()) {
+      throw new UnauthorizedException('Email and verification code are required');
+    }
+
+    return this.authService.verifyOtpAndLogin({
+      email: body.email.trim().toLowerCase(),
+      otp: body.otp.trim(),
     });
   }
 
